@@ -1,88 +1,67 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f2e9" />
-  <meta name="description" content="Conheça a LC Body Piercing e Semijoias, de Lourena Carolina. Explore as coleções e agende seu atendimento pelo WhatsApp." />
-  <title>LC Body Piercing & Semijoias | Lourena Carolina</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf8f2" />
+  <meta name="description" content="Lourena Carolina, LC Body Piercing e Semijoias. Conheça as coleções, os serviços e solicite seu atendimento personalizado pelo WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LC Body Piercing & Semijoias | Lourena Carolina" />
+  <meta property="og:description" content="Seu brilho, sua história. Explore o catálogo e converse com a LC." />
+  <meta property="og:image" content="https://lcbody.vercel.app/assets/hero.jpg" />
+  <meta property="og:url" content="https://lcbody.vercel.app/" />
+  <title>LC Body Piercing &amp; Semijoias | Lourena Carolina</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <script defer src="app.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261223-3" />
+  <script defer src="app.js?v=20261223-3"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Pular para o conteúdo</a>
-  <header class="header" id="topo">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header" id="topo">
     <div class="nav-shell">
-      <a class="brand" href="#topo" aria-label="LC Body Piercing e Semijoias, início">
-        <span class="monogram" aria-hidden="true">L<span>C</span></span>
-        <span class="brand-text">Lourena Carolina<small>BODY PIERCING &amp; SEMIJOIAS</small></span>
-      </a>
-      <nav class="nav" id="nav" aria-label="Navegação principal">
-        <a href="#catalogo">Catálogo</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre a LC</a><a href="#agendamento">Agendamento</a>
-      </nav>
-      <a class="button button-small header-cta wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de agendar um atendimento.">Agendar horário <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
+      <a class="brand" href="#topo" aria-label="LC Body Piercing e Semijoias, início"><span class="monogram" aria-hidden="true">L<span>C</span></span><span class="brand-text">Lourena Carolina<small>BODY PIERCING &amp; SEMIJOIAS</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span data-icon="menu"></span></button>
+      <nav class="nav" id="nav" aria-label="Navegação principal"><a href="#catalogo">Catálogo</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre a LC</a><a href="#agendamento">Agendamento</a><a class="nav-mobile-contact wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de agendar um atendimento."><span data-icon="whatsapp"></span> Falar pelo WhatsApp</a></nav>
+      <a class="button button-small wa-button header-cta wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de agendar um atendimento."><span data-icon="whatsapp"></span> Agendar horário</a>
     </div>
   </header>
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span></span> LC BODY PIERCING &amp; SEMIJOIAS</p>
-        <h1 id="hero-title">Beleza em cada <em>detalhe.</em></h1>
-        <p class="hero-description">Um toque de brilho, expressão e personalidade. Descubra joias delicadas e um atendimento pensado no seu conforto e bem-estar.</p>
-        <div class="hero-actions">
-          <a class="button" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
-          <a class="text-link wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de conhecer seus serviços e agendar um horário.">Agendar atendimento <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="hero-note"><span class="line"></span> Seu estilo. Sua essência. Seu brilho.</div>
+        <p class="eyebrow">LC BODY PIERCING &amp; SEMIJOIAS</p>
+        <h1 id="hero-title">Seu brilho,<br class="desktop-break" /> sua <em>história.</em></h1>
+        <p class="hero-description">Piercings e semijoias para expressar quem você é. Escolha seus próximos detalhes e conte com um atendimento pensado para você.</p>
+        <div class="hero-actions"><a class="button" href="#catalogo">Explorar catálogo <span data-icon="arrow-right"></span></a><a class="button button-outline wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de conhecer seus serviços e agendar um horário."><span data-icon="whatsapp"></span> Agendar atendimento</a></div>
+        <div class="hero-note"><span class="hero-note-line"></span> Delicadeza que traduz sua personalidade.</div>
       </div>
       <figure class="hero-figure">
-        <div class="hero-image"><img src="assets/hero.jpg" alt="Inspiração de composição de orelha com piercings e brincos dourados" fetchpriority="high" /></div>
-        <figcaption>Inspiração LC · imagem ilustrativa</figcaption>
-        <div class="image-frame" aria-hidden="true"></div>
+        <div class="hero-photo"><img src="assets/hero.jpg" alt="Inspiração de composição de orelha com piercings e brincos dourados" fetchpriority="high" width="1122" height="1402" /></div>
+        <div class="hero-outline" aria-hidden="true"></div>
+        <figcaption>Composição de inspiração LC</figcaption>
       </figure>
     </section>
-    <div class="highlights" aria-label="Diferenciais">
-      <div class="container highlights-row"><div><span class="fine-symbol">✧</span> Atendimento personalizado</div><div><span class="fine-symbol">◈</span> Piercings em titânio</div><div><span class="fine-symbol">✧</span> Semijoias selecionadas</div></div>
-    </div>
-    <section id="catalogo" class="section container">
-      <div class="section-head">
-        <div><p class="eyebrow"><span></span> NOSSAS COLEÇÕES</p><h2>Encontre o seu <em>brilho.</em></h2></div>
-        <p>Escolha sua coleção e consulte pelo WhatsApp os modelos disponíveis, valores e condições diretamente com a LC.</p>
-      </div>
-      <div class="catalog-tools">
-        <div class="filters" role="group" aria-label="Filtrar catálogo">
-          <button type="button" data-filter="all" class="filter active" aria-pressed="true">Todas</button>
-          <button type="button" data-filter="piercing" class="filter" aria-pressed="false">Piercings</button>
-          <button type="button" data-filter="semijoias" class="filter" aria-pressed="false">Semijoias</button>
-        </div>
-        <label class="search-box"><span aria-hidden="true" class="search-icon"></span><input type="search" id="catalog-search" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo" /></label>
-      </div>
-      <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
-      <p class="catalog-disclaimer">Imagens de inspiração. Confirme modelos, materiais, disponibilidade e valores pelo WhatsApp.</p>
-      <noscript><p>Para consultar o catálogo, entre em contato com a LC pelo WhatsApp: (31) 99795-2610.</p></noscript>
-    </section>
-    <section id="servicos" class="service-section">
-      <div class="container service-layout">
-        <div class="service-intro"><p class="eyebrow"><span></span> CUIDADO E EXPRESSÃO</p><h2>Mais do que beleza.<br /> <em>Um cuidado especial.</em></h2><p>Cada atendimento tem suas particularidades. Converse com Lourena para conhecer o procedimento adequado e esclarecer suas dúvidas antes de agendar.</p><a class="button button-outline wa-link" data-message="Olá, Lourena! Gostaria de saber mais sobre os serviços da LC Body Piercing.">Conhecer os serviços <span aria-hidden="true">↗</span></a></div>
-        <div class="service-list" id="service-list"></div>
+    <section class="highlights" aria-label="Atendimento e coleções"><div class="container highlights-grid"><div class="highlight"><span data-icon="gem"></span><div><strong>Joias e piercings</strong><small>Escolhas para o seu estilo</small></div></div><div class="highlight"><span data-icon="heart"></span><div><strong>Atendimento individual</strong><small>Converse sobre suas preferências</small></div></div><div class="highlight"><span data-icon="calendar"></span><div><strong>Agende pelo WhatsApp</strong><small>Solicite seu horário diretamente</small></div></div></div></section>
+    <section class="section container" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-head"><div><p class="eyebrow">COLEÇÕES LC</p><h2 id="catalog-title">Encontre seu <em>próximo brilho.</em></h2></div><p>De pequenos pontos de luz a peças marcantes. Explore nossas inspirações e consulte a LC para saber os modelos e valores disponíveis.</p></div>
+      <div class="collection-navigation" aria-label="Categorias do catálogo"><button class="collection-tile" type="button" data-quick-filter="piercing" aria-label="Ver piercings"><span class="collection-tile-image"><img src="assets/piercings.jpg" alt="" loading="lazy" /></span><span class="tile-content"><small>EXPLORE</small><strong>Piercings</strong><span>Joias, argolas e pontos de luz</span><span class="tile-link">Ver opções <span data-icon="arrow-right"></span></span></span></button><button class="collection-tile" type="button" data-quick-filter="semijoias" aria-label="Ver semijoias"><span class="collection-tile-image"><img src="assets/semijoias.jpg" alt="" loading="lazy" /></span><span class="tile-content"><small>EXPLORE</small><strong>Semijoias</strong><span>Brincos, colares e pulseiras</span><span class="tile-link">Ver opções <span data-icon="arrow-right"></span></span></span></button></div>
+      <div class="catalog-panel" id="catalog-list">
+        <div class="catalog-tools"><div class="filters" role="group" aria-label="Filtrar catálogo"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="filter" data-filter="piercing" aria-pressed="false">Piercings</button><button type="button" class="filter" data-filter="semijoias" aria-pressed="false">Semijoias</button></div><label class="search-box"><span data-icon="search"></span><input type="search" id="catalog-search" placeholder="Buscar por joia ou estilo" aria-label="Buscar no catálogo" /></label></div>
+        <div class="catalog-meta"><p id="catalog-count" role="status">Coleções disponíveis para consulta</p><button id="reset-catalog" type="button" class="reset-link" hidden>Limpar filtros</button></div>
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+        <p class="catalog-disclaimer">As fotografias são inspirações ilustrativas, não uma confirmação de estoque. Consulte materiais, modelos, disponibilidade e valores pelo WhatsApp.</p>
+        <noscript><p>Para consultar o catálogo, <a href="https://wa.me/5531997952610">fale com a LC pelo WhatsApp: (31) 99795-2610.</a></p></noscript>
       </div>
     </section>
-    <section id="sobre" class="section container about">
-      <div class="about-visual"><div class="about-mark" aria-hidden="true">L<span>C</span></div><div class="about-visual-caption">LOURENA CAROLINA<br />BODY PIERCING &amp; SEMIJOIAS</div></div>
-      <div class="about-copy"><p class="eyebrow"><span></span> NOSSA ESSÊNCIA</p><h2>Um espaço para você <em>se sentir bem.</em></h2><p>A LC nasceu para unir beleza, cuidado e personalidade. Um espaço dedicado a body piercing e semijoias, com atenção ao conforto, à segurança e ao bem-estar de cada pessoa.</p><p>Escolha uma joia, transforme sua composição ou converse sobre seu próximo atendimento. Aqui, cada detalhe importa.</p><a class="text-link wa-link" data-message="Olá, Lourena! Gostaria de conhecer melhor a LC e saber como funciona o atendimento.">Converse com a LC <span aria-hidden="true">→</span></a></div>
-    </section>
-    <section class="booking-section" id="agendamento">
-      <div class="container booking-layout">
-        <div class="booking-copy"><p class="eyebrow"><span></span> SEU PRÓXIMO PASSO</p><h2>Vamos agendar <em>seu horário?</em></h2><p>Envie sua solicitação pelo WhatsApp. Lourena irá conversar com você para confirmar disponibilidade, orientações e o agendamento.</p><div class="booking-rules"><h3>Informações importantes</h3><details open><summary>Como confirmar meu horário?</summary><p>É necessário realizar um Pix de R$ 30,00 para confirmar o dia e o horário, após combinar o atendimento diretamente com a LC.</p></details><details><summary>Desistência ou ausência</summary><p>Conforme a política informada pela LC, em caso de não comparecimento ou desistência, o valor de reserva não é devolvido.</p></details><details><summary>Acompanhantes e menores</summary><p>Traga apenas um acompanhante. Menores de idade devem estar acompanhados pelo pai ou pela mãe.</p></details></div></div>
-        <form id="booking-form" class="booking-form"><h3>Solicitar agendamento</h3><p>Preencha para enviar uma mensagem personalizada.</p><label for="customer-name">Seu nome</label><input id="customer-name" name="name" placeholder="Como podemos chamar você?" autocomplete="given-name" required maxlength="80" /><label for="booking-service">Qual serviço você deseja?</label><select id="booking-service" required><option value="">Selecione uma opção</option></select><label for="booking-note">Observação (opcional)</label><textarea id="booking-note" placeholder="Ex.: Tenho preferência por algum dia ou horário" rows="3" maxlength="500"></textarea><button class="button form-button" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></button><p class="form-note">Nenhum dado é armazenado no site. O envio abre o WhatsApp para concluir sua solicitação.</p></form>
-      </div>
-    </section>
+    <section id="servicos" class="service-section" aria-labelledby="service-title"><div class="container section"><div class="section-head service-head"><div><p class="eyebrow">ATENDIMENTO PERSONALIZADO</p><h2 id="service-title">Em cada detalhe,<br /> <em>um cuidado especial.</em></h2></div><p>Conheça os serviços divulgados pela LC. Converse com Lourena para entender como funciona o atendimento, requisitos e disponibilidade.</p></div><div class="service-grid" id="service-list"></div><div class="service-contact"><p>Tem dúvidas sobre qual atendimento procurar?</p><a class="text-link wa-link" data-message="Olá, Lourena! Gostaria de saber mais sobre os serviços da LC e receber orientação sobre qual atendimento procurar."><span data-icon="whatsapp"></span> Converse com a LC</a></div></div></section>
+    <section class="section container experience" id="sobre" aria-labelledby="about-title"><figure class="experience-photo"><img src="assets/experience.jpg" alt="Inspiração editorial de uma mulher usando joias e piercings dourados" loading="lazy" /><figcaption>Imagem de inspiração</figcaption></figure><div class="experience-copy"><p class="eyebrow">LOURENA CAROLINA</p><h2 id="about-title">Uma experiência que começa com <em>você.</em></h2><p>Na LC, a beleza se encontra com a personalidade. O objetivo é conhecer suas preferências, ajudar na escolha de joias e oferecer atendimento com atenção ao conforto e ao bem-estar.</p><div class="experience-points"><div><span data-icon="message"></span><div><strong>Conte o que você imagina</strong><p>Compartilhe suas referências e o estilo que procura.</p></div></div><div><span data-icon="gem"></span><div><strong>Explore as opções</strong><p>Consulte modelos, materiais e combinações diretamente com Lourena.</p></div></div><div><span data-icon="calendar"></span><div><strong>Combine o atendimento</strong><p>Confirme os detalhes e a disponibilidade antes de reservar.</p></div></div></div><a class="button button-outline wa-link" data-message="Olá, Lourena! Gostaria de conversar sobre uma composição de joias e piercing de acordo com o meu estilo."><span data-icon="whatsapp"></span> Quero uma orientação</a></div></section>
+    <section class="booking-section" id="agendamento" aria-labelledby="booking-title"><div class="container section booking-layout"><div class="booking-copy"><p class="eyebrow">AGENDE SEU ATENDIMENTO</p><h2 id="booking-title">Seu próximo detalhe começa <em>aqui.</em></h2><p>Solicite seu horário diretamente com a LC. O preenchimento do formulário apenas monta uma mensagem para você enviar pelo WhatsApp.</p><div class="booking-steps"><div><span class="step-icon" data-icon="message"></span><div><strong>Escolha o atendimento</strong><small>Selecione seu serviço e envie a solicitação.</small></div></div><div><span class="step-icon" data-icon="calendar"></span><div><strong>Confirme data e horário</strong><small>A LC informa as opções e orientações.</small></div></div><div><span class="step-icon" data-icon="check"></span><div><strong>Reserve seu horário</strong><small>Conforme a política da LC, a confirmação é feita com Pix de R$ 30,00.</small></div></div></div></div><form class="booking-form" id="booking-form"><div class="form-heading"><h3>Solicitar agendamento</h3><p>Vamos preparar sua mensagem.</p></div><label for="customer-name">Seu nome</label><input id="customer-name" name="name" placeholder="Como podemos chamar você?" autocomplete="given-name" required maxlength="80" /><label for="booking-service">Qual atendimento deseja?</label><select id="booking-service" required><option value="">Selecione uma opção</option></select><label for="booking-date">Data de preferência <span>(opcional)</span></label><input type="date" id="booking-date" /><label for="booking-note">Observações <span>(opcional)</span></label><textarea id="booking-note" placeholder="Ex.: Tenho alguma dúvida ou preferência de horário" rows="3" maxlength="500"></textarea><button class="button wa-button form-button" type="submit"><span data-icon="whatsapp"></span> Enviar pelo WhatsApp</button><p class="form-note">Nenhum dado é armazenado no site. A data escolhida é apenas uma preferência; a confirmação é feita pela LC.</p></form></div></section>
+    <section class="section container faq-section" id="duvidas" aria-labelledby="faq-title"><div class="faq-intro"><p class="eyebrow">INFORMAÇÕES IMPORTANTES</p><h2 id="faq-title">Antes do<br /> <em>seu atendimento.</em></h2><p>Se ainda tiver dúvidas, fale diretamente com Lourena.</p><a class="text-link wa-link" data-message="Olá, Lourena! Gostaria de tirar algumas dúvidas sobre atendimento e agendamento na LC."><span data-icon="whatsapp"></span> Tirar dúvidas no WhatsApp</a></div><div class="faq-list"><details><summary>Como confirmar meu horário?</summary><p>Após combinar a data e o horário diretamente com a LC, é necessário realizar um Pix de R$ 30,00 para confirmar a reserva.</p></details><details><summary>O que acontece em caso de desistência ou ausência?</summary><p>Conforme a política informada pela LC, em caso de não comparecimento ou desistência, o valor de reserva não é devolvido.</p></details><details><summary>Posso levar acompanhante?</summary><p>Traga apenas um acompanhante. Menores de idade devem estar acompanhados pelo pai ou pela mãe.</p></details><details><summary>Como descubro os valores das joias?</summary><p>Escolha a categoria que deseja consultar e toque em «Consultar no WhatsApp». A LC poderá enviar as opções reais, materiais, disponibilidade e respectivos valores.</p></details><details><summary>Preciso escolher a joia antes de agendar?</summary><p>Você pode conversar sobre as suas preferências e dúvidas antes de confirmar o atendimento. A escolha e a disponibilidade das peças devem ser combinadas diretamente com a LC.</p></details></div></section>
+    <section class="closing"><div class="container closing-content"><div><p class="eyebrow">LC BODY PIERCING &amp; SEMIJOIAS</p><h2>O brilho que combina <em>com você.</em></h2></div><a class="button wa-button wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de conhecer suas opções de joias e serviços."><span data-icon="whatsapp"></span> Fale com a LC</a></div></section>
   </main>
-  <footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="#topo"><span class="monogram" aria-hidden="true">L<span>C</span></span><span class="brand-text">Lourena Carolina<small>BODY PIERCING &amp; SEMIJOIAS</small></span></a><div class="footer-links"><a href="#catalogo">Catálogo</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a></div><a class="footer-contact wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de falar com você.">WhatsApp <span>(31) 99795-2610 ↗</span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> LC Body Piercing e Semijoias.</span><a href="#topo">Voltar ao topo ↑</a></div></footer>
-  <a class="floating-wa wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de informações." aria-label="Falar com LC pelo WhatsApp"><span class="wa-dot" aria-hidden="true">●</span><span>WhatsApp</span></a>
+  <footer class="footer"><div class="container footer-top"><a class="brand footer-brand" href="#topo"><span class="monogram" aria-hidden="true">L<span>C</span></span><span class="brand-text">Lourena Carolina<small>BODY PIERCING &amp; SEMIJOIAS</small></span></a><div class="footer-links"><a href="#catalogo">Catálogo</a><a href="#servicos">Serviços</a><a href="#agendamento">Agendamento</a><a href="#duvidas">Dúvidas</a></div><a class="footer-contact wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de falar com você."><span data-icon="whatsapp"></span><span><small>ATENDIMENTO VIA WHATSAPP</small><strong>(31) 99795-2610</strong></span></a></div><div class="container footer-bottom"><span>© <span id="year">2026</span> LC Body Piercing e Semijoias.</span><a href="#topo">Voltar ao topo <span data-icon="arrow-up"></span></a></div></footer>
+  <a class="floating-wa wa-link" data-message="Olá, Lourena! Vim pelo site da LC e gostaria de informações." aria-label="Falar com LC pelo WhatsApp"><span data-icon="whatsapp"></span><span class="floating-label">WhatsApp</span></a>
 </body>
 </html>
