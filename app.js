@@ -1,4 +1,3 @@
-/* Catálogo de inspiração: confirme modelos, materiais, estoque e valores antes de divulgar. */
 const WHATSAPP='5531997952610';
 const icons={
   whatsapp:'<path fill="currentColor" stroke="none" d="M12.04 2a9.83 9.83 0 0 0-8.51 14.75L2 22l5.38-1.41a9.89 9.89 0 0 0 4.65 1.16A9.88 9.88 0 0 0 12.04 2Zm0 18.07a8.18 8.18 0 0 1-4.17-1.14l-.3-.18-3.19.84.85-3.11-.2-.31a8.2 8.2 0 1 1 7.01 3.9Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.22-.08-.38-.12-.55.13-.16.24-.63.8-.77.97-.14.16-.29.18-.54.06-.25-.13-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.24.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.43l-.47-.01a.9.9 0 0 0-.65.3c-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.17 1.73 2.65 4.2 3.72.59.25 1.05.4 1.4.51.59.19 1.13.17 1.55.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.47-.29Z"/>',
@@ -12,14 +11,47 @@ const icons={
 };
 const icon=name=>`<svg class="icon ${name==='whatsapp'?'whatsapp':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]||''}</svg>`;
 const insertIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
-const catalog=[
-  {id:'titanio',category:'piercing',label:'Piercings',title:'Piercings em titânio',image:'assets/piercings.jpg',alt:'Joias de piercing delicadas em tons dourados',description:'Opções de inspiração para diferentes perfurações, com formatos delicados e acabamento discreto. Consulte as peças em titânio.',message:'Olá, Lourena! Vim pelo catálogo da LC e gostaria de consultar os piercings em titânio, modelos, materiais, tamanhos e valores.'},
-  {id:'clickers',category:'piercing',label:'Piercings',title:'Argolas e clickers',image:'assets/clickers.jpg',alt:'Inspiração de pequenas argolas e clickers dourados',description:'Argolas lisas, texturizadas ou com brilho para compor diferentes estilos. Consulte as opções adequadas à sua perfuração.',message:'Olá, Lourena! Quero conhecer as opções de argolas e clickers do catálogo LC. Pode me enviar os modelos disponíveis, medidas, materiais e valores?'},
-  {id:'pontos',category:'piercing',label:'Piercings',title:'Pontos de luz e labrets',image:'assets/pontos.jpg',alt:'Inspiração de piercings pequenos com pedras claras',description:'Peças pequenas e delicadas que valorizam composições minimalistas. Descubra as opções de pontos de luz e labrets.',message:'Olá, Lourena! Gostei da categoria pontos de luz e labrets. Gostaria de consultar os modelos disponíveis, tamanhos, materiais e valores.'},
-  {id:'brincos',category:'semijoias',label:'Semijoias',title:'Brincos e argolas',image:'assets/brincos.jpg',alt:'Inspiração de brincos dourados em suporte de joias',description:'Do brilho discreto às argolas de destaque, encontre inspirações para o dia a dia ou ocasiões especiais.',message:'Olá, Lourena! Vim pelo catálogo da LC e gostaria de ver os modelos de brincos e argolas disponíveis, acabamentos e valores.'},
-  {id:'colares',category:'semijoias',label:'Semijoias',title:'Colares e pingentes',image:'assets/semijoias.jpg',alt:'Inspiração de colar dourado e pingentes em cenário champagne',description:'Peças delicadas para usar sozinhas ou em camadas, criando combinações que refletem sua personalidade.',message:'Olá, Lourena! Gostei da categoria colares e pingentes. Você pode me mostrar as semijoias disponíveis, comprimentos, acabamentos e valores?'},
-  {id:'pulseiras',category:'semijoias',label:'Semijoias',title:'Pulseiras e detalhes',image:'assets/pulseiras.jpg',alt:'Inspiração de pulseiras douradas em veludo champagne',description:'Inspirações de pulseiras finas, delicadas e versáteis para completar seu estilo. Consulte os modelos à LC.',message:'Olá, Lourena! Gostei da categoria pulseiras e detalhes. Gostaria de saber quais opções estão disponíveis, medidas, acabamentos e valores.'}
+const categories = [
+  { id: 'all', label: 'Todas' },
+  { id: 'pontos', label: 'Pontos de luz', title: 'Ponto de luz' },
+  { id: 'argolas', label: 'Argolas', title: 'Argola de piercing', numbers: [32, 33, 34, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146] },
+  { id: 'pendentes', label: 'Com pingente', title: 'Joia com pingente', numbers: [35, 36, 37, 38, 39, 40, 41, 79, 80, 90, 94, 115, 131, 133, 148, 149, 150, 177] },
+  { id: 'curvados', label: 'Curvados', title: 'Joia curvada', numbers: [42, 57, 60, 62, 73, 74, 82, 96, 118, 125, 126, 127, 128, 155, 158, 159, 165, 168, 169, 170, 171, 172, 173, 174, 179] },
+  { id: 'formas', label: 'Flores e formas', title: 'Joia em formato delicado', numbers: [58, 59, 64, 65, 68, 70, 83, 84, 85, 89, 97, 100, 101, 103, 105, 109, 112, 113, 120, 122, 129, 130, 147, 153, 154, 178, 180, 181, 183, 184, 185, 186, 187, 188] },
+  { id: 'duos', label: 'Duos e trios', title: 'Seleção de joias', numbers: [...Array.from({ length: 31 }, (_, index) => index + 1), 44, 45, 61, 69, 81, 104, 111] },
 ];
+const productNames = {
+  1: 'Trio com pedras turquesa', 2: 'Trio com pedras lilás', 3: 'Trio com pedras rosa', 4: 'Trio com brilho claro',
+  9: 'Trio com pedras em tons frios', 10: 'Trio multicolorido', 11: 'Seleção com toque violeta',
+  20: 'Duo com pedras claras', 21: 'Duo de joias com brilho dourado', 24: 'Duo dourado com frisos',
+  35: 'Joia com pingente turquesa', 36: 'Joia com pingente azul', 37: 'Joia com pingente vermelho',
+  38: 'Joia com pingente rosa', 40: 'Joia com pingente rosa-claro', 41: 'Joia com pingente azul-claro',
+  59: 'Flores com brilho claro', 65: 'Joia em formato de cruz', 84: 'Cruz com pedras claras',
+  100: 'Coração de acabamento dourado', 101: 'Borboleta delicada', 103: 'Borboleta com pedras claras',
+  106: 'Pontos de luz em tom verde', 107: 'Pontos de luz em tom azul', 108: 'Ponto de luz em tom vermelho',
+  109: 'Laço de acabamento dourado', 113: 'Coração de brilho claro', 129: 'Flor com pedras claras',
+  134: 'Argola com pedras claras', 135: 'Argola com detalhes dourados', 136: 'Argola com pedras ao redor',
+  137: 'Argola com pontos dourados', 140: 'Argola dourada lisa', 146: 'Argola de formato triangular',
+  148: 'Piercing com coração pendente', 149: 'Piercing com pedra redonda pendente',
+  155: 'Curvado com pontos de luz', 158: 'Curvado com pedras claras', 171: 'Curvado com fileira de brilho',
+  172: 'Curvado multicolorido', 173: 'Curvado com pedras douradas e claras', 181: 'Joia oval com pedra azul',
+  184: 'Borboleta de brilho claro',
+};
+const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
+const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
+const galleryNumbers = new Set(officialGallery.map(([number]) => number));
+const featured = [136, 59, 148, 3, 129, 21, 171, 181, 20, 103, 37, 135];
+const photoNumbers = Array.from({ length: 188 }, (_, index) => index + 1);
+const catalog = [...featured, ...photoNumbers.filter(n => !featured.includes(n) && !galleryNumbers.has(n))].map(number => {
+  const category = categories.find(group => group.numbers?.includes(number)) || categories[1];
+  const code = catalogCode(number);
+  const title = productNames[number] || category.title;
+  return {
+    code, title, category: category.id, label: category.label, image: officialPhoto(number),
+    message: `Olá, Lourena! Vim pelo catálogo da LC. Gostaria de consultar a peça ${code} (${title}). Pode me informar o material, as medidas, o valor e a disponibilidade?`,
+  };
+});
+
 const services=[
   {title:'Perfurações com técnicas avançadas',icon:'ear',description:'Conheça as opções de perfuração divulgadas pela LC e converse sobre sua preferência, as joias e as orientações do atendimento.',message:'Olá, Lourena! Quero saber mais sobre as perfurações realizadas pela LC e agendar uma avaliação.'},
   {title:'Furo humanizado em bebê',icon:'heart',description:'Converse sobre o atendimento, requisitos, orientações e como funciona o agendamento.',message:'Olá, Lourena! Gostaria de informações sobre o furo humanizado em bebê, orientações e disponibilidade de horário.'},
@@ -29,14 +61,140 @@ const services=[
 const createWhatsApp=message=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 function makeLink(a,message){a.href=createWhatsApp(message);a.target='_blank';a.rel='noopener noreferrer'}
 insertIcons();document.querySelectorAll('.wa-link').forEach(a=>makeLink(a,a.dataset.message));document.getElementById('year').textContent=new Date().getFullYear();
-const grid=document.getElementById('catalog-grid');const search=document.getElementById('catalog-search');const count=document.getElementById('catalog-count');const reset=document.getElementById('reset-catalog');const filters=[...document.querySelectorAll('.filter')];let filter='all';
-const normalize=s=>s.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-function setFilter(next){filter=next;filters.forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});renderCatalog()}
-function clearCatalog(){search.value='';setFilter('all')}
-function renderCatalog(){const q=normalize(search.value.trim());const items=catalog.filter(item=>(filter==='all'||item.category===filter)&&normalize(`${item.title} ${item.description} ${item.label}`).includes(q));grid.replaceChildren();count.textContent=`${items.length} ${items.length===1?'coleção':'coleções'} para consulta`;reset.hidden=filter==='all'&&!q;
-  if(!items.length){const empty=document.createElement('div');empty.className='empty-state';empty.innerHTML='<p>Nenhuma coleção encontrada. Experimente outro termo ou veja todas as opções.</p><button class="button button-outline" type="button">Ver todas as coleções</button>';empty.querySelector('button').addEventListener('click',clearCatalog);grid.append(empty);return}
-  items.forEach(item=>{const card=document.createElement('article');card.className='catalog-card';card.innerHTML=`<div class="catalog-image"><img src="${item.image}" alt="${item.alt}" loading="lazy" /><span class="image-label">Imagem ilustrativa</span></div><div class="card-content"><span class="card-tag">${item.label}</span><h3>${item.title}</h3><p>${item.description}</p><div class="card-meta">${icon('tag')} Modelos e valores sob consulta</div><a class="catalog-whatsapp" aria-label="Consultar ${item.title} pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar no WhatsApp</span><span class="arrow-end" aria-hidden="true">${icon('arrow-right')}</span></a></div>`;makeLink(card.querySelector('a'),item.message);grid.append(card)})}
-filters.forEach(btn=>btn.addEventListener('click',()=>setFilter(btn.dataset.filter)));search.addEventListener('input',renderCatalog);reset.addEventListener('click',clearCatalog);document.querySelectorAll('[data-quick-filter]').forEach(btn=>btn.addEventListener('click',()=>{search.value='';setFilter(btn.dataset.quickFilter);document.getElementById('catalog-list').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));renderCatalog();
+const grid = document.getElementById('catalog-grid');
+const search = document.getElementById('catalog-search');
+const count = document.getElementById('catalog-count');
+const reset = document.getElementById('reset-catalog');
+const more = document.getElementById('more-products');
+const dialog = document.getElementById('photo-dialog');
+const photo = document.getElementById('photo-preview');
+const photoTitle = document.getElementById('photo-title');
+const photoLink = document.getElementById('photo-whatsapp');
+const pageSize = 12;
+let filter = 'all';
+let visible = 0;
+let results = [];
+
+const normalize = text => text.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+function openPhoto(image, title, message) {
+  photo.src = image;
+  photo.alt = title;
+  photoTitle.textContent = title;
+  photoLink.hidden = !message;
+  if (message) makeLink(photoLink, message);
+  dialog.showModal();
+}
+
+dialog.querySelector('.photo-close').addEventListener('click', () => dialog.close());
+const filters = categories.map(category => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'filter';
+  button.dataset.filter = category.id;
+  button.textContent = category.label;
+  button.addEventListener('click', () => setFilter(category.id));
+  return button;
+});
+document.querySelector('.filters').append(...filters);
+
+function setFilter(next) {
+  filter = next;
+  filters.forEach(button => {
+    const active = button.dataset.filter === filter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  renderCatalog();
+}
+
+function clearCatalog() {
+  search.value = '';
+  setFilter('all');
+  search.focus();
+}
+
+function productCard(item) {
+  const card = document.createElement('article');
+  card.className = 'catalog-card';
+  card.innerHTML = `
+    <button type="button" class="catalog-image product-photo" aria-label="Ampliar foto de ${item.title}, ${item.code}">
+      <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
+      <span class="image-label">Ampliar foto</span>
+    </button>
+    <div class="card-content">
+      <div class="product-meta"><span class="card-tag">${item.label}</span><span class="catalog-code">${item.code}</span></div>
+      <h3>${item.title}</h3>
+      <a class="catalog-whatsapp" aria-label="Consultar ${item.title}, ${item.code}, pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar no WhatsApp</span></a>
+    </div>`;
+  card.querySelector('button').addEventListener('click', () => openPhoto(item.image, `${item.title} · ${item.code}`, item.message));
+  makeLink(card.querySelector('a'), item.message);
+  return card;
+}
+
+function showNextProducts() {
+  const cards = results.slice(visible, visible + pageSize).map(productCard);
+  grid.append(...cards);
+  visible += cards.length;
+  more.hidden = visible >= results.length;
+  count.textContent = visible < results.length
+    ? `${visible} de ${results.length} peças`
+    : `${results.length} ${results.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+  return cards[0];
+}
+
+function renderCatalog() {
+  const query = normalize(search.value.trim()).replace(/\s*-\s*/g, '');
+  const terms = query ? query.split(/\s+/) : [];
+  results = catalog.filter(item => {
+    const keywords = normalize(`${item.title} ${item.label} ${item.code.replace('-', '')}`);
+    return (filter === 'all' || item.category === filter) && terms.every(term => keywords.includes(term));
+  });
+  visible = 0;
+  grid.replaceChildren();
+  reset.hidden = filter === 'all' && !query;
+  if (!results.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.innerHTML = '<p>Nenhuma peça encontrada. Tente outro termo ou limpe os filtros.</p>';
+    grid.append(empty);
+  }
+  showNextProducts();
+}
+
+search.addEventListener('input', renderCatalog);
+reset.addEventListener('click', clearCatalog);
+more.addEventListener('click', () => showNextProducts()?.querySelector('button').focus());
+document.querySelectorAll('[data-quick-filter]').forEach(button => button.addEventListener('click', () => {
+  search.value = '';
+  setFilter(button.dataset.quickFilter);
+  filters.find(filterButton => filterButton.dataset.filter === filter)?.focus({ preventScroll: true });
+  document.getElementById('catalog-list').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));
+setFilter('all');
+
+const gallery = document.getElementById('galeria');
+gallery.addEventListener('toggle', () => {
+  if (!gallery.open || gallery.dataset.loaded) return;
+  const galleryGrid = document.getElementById('gallery-grid');
+  for (const [number, title] of officialGallery) {
+    const image = officialPhoto(number);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'gallery-photo';
+    button.setAttribute('aria-label', `Ampliar foto: ${title}`);
+    const img = document.createElement('img');
+    img.src = image;
+    img.alt = title;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    button.append(img);
+    button.addEventListener('click', () => openPhoto(image, title));
+    galleryGrid.append(button);
+  }
+  gallery.dataset.loaded = 'true';
+});
+
 const serviceList=document.getElementById('service-list');services.forEach(service=>{const card=document.createElement('article');card.className='service-card';card.innerHTML=`<div class="service-card-top"><span class="service-icon">${icon(service.icon)}</span><div><h3>${service.title}</h3><p>${service.description}</p></div></div><div class="service-footer"><a aria-label="Consultar ${service.title} pelo WhatsApp">${icon('whatsapp')} Consultar no WhatsApp</a></div>`;makeLink(card.querySelector('a'),service.message);serviceList.append(card)});
 const booking=document.getElementById('booking-form');const serviceSelect=document.getElementById('booking-service');const dateInput=document.getElementById('booking-date');const now=new Date();const localDate=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;dateInput.min=localDate;
 [...services.map(s=>s.title),'Consulta de joias e piercings','Outro atendimento'].forEach(title=>{const option=document.createElement('option');option.value=title;option.textContent=title;serviceSelect.append(option)});
