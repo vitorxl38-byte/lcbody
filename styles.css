@@ -52,3 +52,24 @@
 /* Catalogo por tipo de piercing: filtros integralmente visíveis. */
 .catalog-tools{align-items:flex-start}.filters{flex:1;flex-wrap:wrap;gap:8px;overflow:visible;min-width:0}.search-box{flex:none}.filter{padding:9px 15px;min-height:42px}.empty-state h3{color:var(--ink);font-family:var(--serif);font-size:26px;font-weight:500}.empty-state .category-consult{max-width:290px;width:100%;justify-content:center}.empty-state p{max-width:480px;line-height:1.55}.category-consult .icon{flex:none}.collection-tile-image img{object-fit:cover}
 @media(max-width:700px){.filters{flex:0 1 auto;width:100%;gap:6px}.filter{min-height:40px;padding:8px 12px;font-size:12px}.catalog-tools .search-box{width:100%}.empty-state{padding:30px 16px}.collection-tile .tile-content strong{font-size:clamp(18px,5.3vw,25px)}}
+
+/* Referências de aplicação: preservar o quadro original, sem cortar as fotos. */
+.reference-card .catalog-image{aspect-ratio:1.15;background:var(--ivory)}
+.reference-card .catalog-image img{object-fit:contain;transform:none}
+.reference-card .catalog-whatsapp .cta-label{text-align:center}
+.service-reference-button{background:transparent;border:1px solid var(--line);color:var(--gold-dark);border-radius:6px;padding:8px 12px;font-size:12px;font-weight:700;min-height:41px}
+.service-reference-button:hover{background:var(--ivory)}
+@media(max-width:690px){.service-footer:has(.service-reference-button){flex-wrap:wrap}.service-reference-button{width:100%;min-height:44px}.reference-card .catalog-image{aspect-ratio:1.2}}
+
+
+/* Uma entrada visual para cada coleção e atendimento. */
+.category-overview .category-card .catalog-image{aspect-ratio:1.2;background:var(--ivory)}
+.category-overview .category-card .catalog-image img{object-fit:contain;transform:none}
+.category-overview .category-card .card-content h3{margin-bottom:1rem}
+.category-overview .category-card .catalog-whatsapp .cta-label{text-align:center}
+.category-overview .category-card--discreet .catalog-image img{filter:blur(15px);transform:scale(1.12)}
+.category-overview .category-card--discreet .image-label{font-weight:600;background:#fffdf7;max-width:calc(100% - 24px)}
+.catalog-tools:has(.filters[hidden]){justify-content:flex-end}
+.catalog-tools:has(.filters[hidden]) .search-box{width:min(100%,360px)}
+.catalog-tools:has(.filters[hidden]) .search-box input{width:100%}
+@media(max-width:690px){.catalog-tools:has(.filters[hidden]) .search-box{width:100%;flex:auto}.category-overview .category-card .catalog-image{aspect-ratio:1.25}}

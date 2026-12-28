@@ -221,6 +221,10 @@ const categories = [
     "reference": {
       "slug": "australianos",
       "number": 8
+    },
+    "application": {
+      "slug": "australianos-aplicacao",
+      "title": "Australianos na orelha"
     }
   },
   {
@@ -296,6 +300,28 @@ const categories = [
       "slug": "brinco",
       "title": "Composição de brincos"
     }
+  },
+  {
+    "id": "reconstrucao-lobulo",
+    "label": "Reconstrução do lóbulo",
+    "title": "Reconstrução do lóbulo",
+    "numbers": [],
+    "reference": {
+      "slug": "reconstrucao-lobulo",
+      "title": "Reconstrução do lóbulo",
+      "service": true
+    }
+  },
+  {
+    "id": "remocao-queloide",
+    "label": "Remoção de queloide",
+    "title": "Remoção de queloide",
+    "numbers": [],
+    "reference": {
+      "slug": "remocao-queloide",
+      "title": "Remoção de queloide",
+      "service": true
+    }
   }
 ];
 const productNames = {
@@ -326,21 +352,20 @@ const catalog = categories.flatMap(category => {
     const title = category.id === 'umbigo' && number >= 35 && number <= 41
       ? `Piercing de umbigo com pedra ${['turquesa', 'azul', 'vermelha', 'rosa', 'iridescente', 'rosa-clara', 'azul-clara'][number - 35]}`
       : productNames[number] || category.title;
-    const image = category.reference?.number === number
-      ? referencePhoto(category.reference.slug)
-      : officialPhoto(number);
+    // Cada código utiliza a fotografia original da peça.
+    const image = officialPhoto(number);
     return {
       code, title, category: category.id, label: category.label, image,
       message: `Olá, Lourena! Vim pelo catálogo da LC. Gostaria de consultar a peça ${code} (${title}). Pode me informar o material, as medidas, o valor e a disponibilidade?`,
     };
   });
-  if (!products.length && category.reference) {
-    const ref = category.reference;
-    products.push({
-      referenceOnly: true, code: '', title: ref.title, category: category.id, label: category.label,
+  const ref = category.application || (!products.length ? category.reference : null);
+  if (ref) {
+    products.unshift({
+      referenceOnly: true, service: Boolean(ref.service), code: '', title: ref.title, category: category.id, label: category.label,
       image: referencePhoto(ref.slug),
       message: ref.service
-        ? 'Olá, Lourena! Vim pelo site da LC e gostaria de agendar um furo humanizado em bebê. Pode me explicar como funciona o atendimento e informar os valores?'
+        ? `Olá, Lourena! Vim pelo site da LC e gostaria de saber mais sobre ${ref.title.toLocaleLowerCase('pt-BR')}. Poderia me orientar sobre a avaliação e os horários disponíveis?`
         : `Olá, Lourena! Vim pelo catálogo da LC e gostaria de conhecer as opções de ${category.label}, conforme a foto de referência. Pode me informar os modelos, valores e disponibilidade?`,
     });
   }
@@ -351,7 +376,8 @@ const services=[
   {title:'Perfurações com técnicas avançadas',icon:'ear',description:'Conheça as opções de perfuração divulgadas pela LC e converse sobre sua preferência, as joias e as orientações do atendimento.',message:'Olá, Lourena! Quero saber mais sobre as perfurações realizadas pela LC e agendar uma avaliação.'},
   {title:'Furo humanizado em bebê',icon:'heart',description:'Converse sobre o atendimento, requisitos, orientações e como funciona o agendamento.',message:'Olá, Lourena! Gostaria de informações sobre o furo humanizado em bebê, orientações e disponibilidade de horário.'},
   {title:'Atendimento para granuloma',icon:'care',description:'Solicite informações sobre a avaliação, esclareça suas dúvidas e conheça as orientações para o atendimento individual.',message:'Olá, Lourena! Gostaria de saber como funciona a avaliação para granuloma e consultar a disponibilidade.'},
-  {title:'Reconstrução do lóbulo (lobuloplastia)',icon:'shield',description:'Entre em contato para esclarecer suas dúvidas, conhecer a forma de atendimento e solicitar uma avaliação individual.',message:'Olá, Lourena! Gostaria de informações sobre reconstrução do lóbulo (lobuloplastia) e como agendar uma avaliação.'}
+  {title:'Reconstrução do lóbulo (lobuloplastia)',icon:'shield',reference:'reconstrucao-lobulo',description:'Entre em contato para esclarecer suas dúvidas, conhecer a forma de atendimento e solicitar uma avaliação individual.',message:'Olá, Lourena! Gostaria de informações sobre reconstrução do lóbulo (lobuloplastia) e como agendar uma avaliação.'},
+  {title:'Remoção de queloide',icon:'care',reference:'remocao-queloide',description:'Entre em contato para obter informações sobre a avaliação individual e as orientações de atendimento.',message:'Olá, Lourena! Gostaria de informações sobre a avaliação para remoção de queloide e como agendar.'}
 ];
 const createWhatsApp=message=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 function makeLink(a,message){a.href=createWhatsApp(message);a.target='_blank';a.rel='noopener noreferrer'}
@@ -366,6 +392,8 @@ const photo = document.getElementById('photo-preview');
 const photoTitle = document.getElementById('photo-title');
 const photoLink = document.getElementById('photo-whatsapp');
 const pageSize = 12;
+const categoryOrder = ['conch','labret','umbigo','reconstrucao-lobulo','furo-humanizado-bebe','remocao-queloide','australiano','daith-septo','rook','mamilo-intimo','aba-nasal','brincos'];
+const featuredCategories = categoryOrder.map(id => categories.find(category => category.id === id)).filter(Boolean);
 let filter = 'all';
 let visible = 0;
 let results = [];
@@ -406,13 +434,47 @@ function setFilter(next) {
 function clearCatalog() {
   search.value = '';
   setFilter('all');
-  search.focus();
+  document.getElementById('catalog-list').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function selectCategory(id) {
+  search.value = '';
+  setFilter(id);
+  document.getElementById('catalog-list').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+  requestAnimationFrame(() => filters.find(button => button.dataset.filter === id)?.focus({preventScroll:true}));
+}
+
+function categoryCard(category) {
+  const ref = category.application || category.reference;
+  const isService = Boolean(ref.service);
+  const title = category.title || category.label;
+  const card = document.createElement('article');
+  card.className = 'catalog-card category-card' + (category.id === 'mamilo-intimo' ? ' category-card--discreet' : '');
+  card.dataset.category = category.id;
+  card.innerHTML = `
+    <button type="button" class="catalog-image product-photo category-open" data-category-open="${category.id}" aria-label="Abrir ${title}">
+      <img src="${referencePhoto(ref.slug)}" alt="${title}" loading="lazy" decoding="async">
+      <span class="image-label">${category.id === 'mamilo-intimo' ? 'Abrir categoria para ver a foto' : isService ? 'Ver atendimento' : 'Ver categoria'}</span>
+    </button>
+    <div class="card-content">
+      <div class="product-meta"><span class="card-tag">${isService ? 'Atendimento' : 'Piercings e joias'}</span></div>
+      <h3>${title}</h3>
+      ${isService
+          ? `<a class="catalog-whatsapp" aria-label="Consultar ${title} pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar atendimento</span></a>`
+          : `<button type="button" class="catalog-whatsapp category-open" data-category-open="${category.id}">${icon('arrow-right')}<span class="cta-label">${category.numbers.length ? 'Ver modelos' : 'Ver opções'}</span></button>`}
+    </div>`;
+  card.querySelectorAll('.category-open').forEach(button => button.addEventListener('click', () => selectCategory(category.id)));
+  if (isService) {
+    const service = catalog.find(item => item.category === category.id && item.referenceOnly);
+    makeLink(card.querySelector('a'), service.message);
+  }
+  return card;
 }
 
 function productCard(item) {
   const card = document.createElement('article');
-  card.className = 'catalog-card';
-  const displayCode = item.referenceOnly ? 'Foto de referência' : item.code;
+  card.className = 'catalog-card' + (item.referenceOnly ? ' reference-card' : '');
+  const displayCode = item.referenceOnly ? (item.service ? 'Serviço · Avaliação' : 'Foto de referência') : item.code;
   const photoCaption = item.referenceOnly ? item.title : `${item.title} · ${item.code}`;
   card.innerHTML = `
     <button type="button" class="catalog-image product-photo" aria-label="Ampliar foto de ${photoCaption}">
@@ -422,7 +484,7 @@ function productCard(item) {
     <div class="card-content">
       <div class="product-meta"><span class="card-tag">${item.label}</span><span class="catalog-code">${displayCode}</span></div>
       <h3>${item.title}</h3>
-      <a class="catalog-whatsapp" aria-label="Consultar ${photoCaption} pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar no WhatsApp</span></a>
+      <a class="catalog-whatsapp" aria-label="Consultar ${photoCaption} pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">${item.service ? 'Consultar atendimento' : 'Consultar no WhatsApp'}</span></a>
     </div>`;
   card.querySelector('button').addEventListener('click', () => openPhoto(item.image, photoCaption, item.message));
   makeLink(card.querySelector('a'), item.message);
@@ -434,24 +496,41 @@ function showNextProducts() {
   grid.append(...cards);
   visible += cards.length;
   more.hidden = visible >= results.length;
-  count.textContent = results.length === 1 && results[0].referenceOnly
-    ? '1 foto de referência · Sob consulta'
-    : visible < results.length
-      ? `${visible} de ${results.length} peças`
-      : `${results.length} ${results.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+  const pieces = results.filter(item => !item.referenceOnly).length;
+  const shownPieces = results.slice(0, visible).filter(item => !item.referenceOnly).length;
+  const refs = results.filter(item => item.referenceOnly).length;
+  count.textContent = !pieces && refs
+    ? (results.every(item => item.service) ? 'Serviço · Avaliação sob consulta' : '1 foto de referência · Sob consulta')
+    : (shownPieces < pieces
+        ? `${shownPieces} de ${pieces} peças`
+        : `${pieces} ${pieces === 1 ? 'peça encontrada' : 'peças encontradas'}`) + (refs ? ' · Foto de referência' : '');
   return cards[0];
 }
 
 function renderCatalog() {
   const query = normalize(search.value.trim()).replace(/\s*-\s*/g, '');
   const terms = query ? query.split(/\s+/) : [];
+  const overview = filter === 'all' && !query;
+  document.querySelector('.filters').hidden = overview;
+  grid.classList.toggle('category-overview', overview);
+  if (overview) {
+    grid.replaceChildren(...featuredCategories.map(categoryCard));
+    count.textContent = `${featuredCategories.length} categorias e atendimentos`;
+    reset.hidden = true;
+    more.hidden = true;
+    return;
+  }
   results = catalog.filter(item => {
     const keywords = normalize(`${item.title} ${item.label.replace('/', ' ')} ${item.code.replace('-', '')} ${item.label}`);
-    return (filter === 'all' ? !item.referenceOnly : item.category === filter) && terms.every(term => keywords.includes(term));
+    const matchesCurrentFilter = filter === 'all'
+      ? (!item.referenceOnly || normalize(item.label) === query || normalize(item.title) === query)
+      : item.category === filter;
+    return matchesCurrentFilter && terms.every(term => keywords.includes(term));
   });
   visible = 0;
   grid.replaceChildren();
-  reset.hidden = filter === 'all' && !query;
+  reset.hidden = false;
+  reset.textContent = 'Voltar às categorias';
   if (!results.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
@@ -511,9 +590,17 @@ gallery.addEventListener('toggle', () => {
   gallery.dataset.loaded = 'true';
 });
 
-const serviceList=document.getElementById('service-list');services.forEach(service=>{const card=document.createElement('article');card.className='service-card';card.innerHTML=`<div class="service-card-top"><span class="service-icon">${icon(service.icon)}</span><div><h3>${service.title}</h3><p>${service.description}</p></div></div><div class="service-footer"><a aria-label="Consultar ${service.title} pelo WhatsApp">${icon('whatsapp')} Consultar no WhatsApp</a></div>`;makeLink(card.querySelector('a'),service.message);serviceList.append(card)});
+const serviceList=document.getElementById('service-list');services.forEach(service=>{
+  const card=document.createElement('article');
+  card.className='service-card';
+  card.innerHTML=`<div class="service-card-top"><span class="service-icon">${icon(service.icon)}</span><div><h3>${service.title}</h3><p>${service.description}</p></div></div><div class="service-footer">${service.reference ? '<button type="button" class="service-reference-button">Ver foto de referência</button>' : ''}<a aria-label="Consultar ${service.title} pelo WhatsApp">${icon('whatsapp')} Consultar no WhatsApp</a></div>`;
+  makeLink(card.querySelector('a'),service.message);
+  if(service.reference) card.querySelector('.service-reference-button').addEventListener('click',()=>openPhoto(referencePhoto(service.reference),service.title,service.message));
+  serviceList.append(card);
+});
 const booking=document.getElementById('booking-form');const serviceSelect=document.getElementById('booking-service');const dateInput=document.getElementById('booking-date');const now=new Date();const localDate=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;dateInput.min=localDate;
 [...services.map(s=>s.title),'Consulta de joias e piercings','Outro atendimento'].forEach(title=>{const option=document.createElement('option');option.value=title;option.textContent=title;serviceSelect.append(option)});
 booking.addEventListener('submit',event=>{event.preventDefault();if(!booking.reportValidity())return;const name=document.getElementById('customer-name').value.trim();const service=serviceSelect.value;const note=document.getElementById('booking-note').value.trim();if(!name){document.getElementById('customer-name').focus();return}const preferred=dateInput.value?dateInput.value.split('-').reverse().join('/'):'';const message=`Olá, Lourena! Meu nome é ${name}. Vim pelo site da LC e gostaria de solicitar um agendamento.\n\nServiço: ${service}${preferred?`\nData de preferência: ${preferred}`:''}${note?`\nObservações: ${note}`:''}\n\nVocê poderia me informar a disponibilidade e como confirmar o horário?`;window.open(createWhatsApp(message),'_blank','noopener,noreferrer')});
 const menu=document.querySelector('.menu-toggle');const nav=document.getElementById('nav');const menuIcon=menu.querySelector('[data-icon]');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');menuIcon.innerHTML=icon('menu')}
 menu.addEventListener('click',()=>{if(nav.classList.toggle('open')){menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Fechar menu');menuIcon.innerHTML=icon('close')}else closeMenu()});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
