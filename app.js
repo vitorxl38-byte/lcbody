@@ -11,21 +11,292 @@ const icons={
 };
 const icon=name=>`<svg class="icon ${name==='whatsapp'?'whatsapp':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]||''}</svg>`;
 const insertIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
-const range = (start, end) => Array.from({ length: end - start + 1 }, (_, index) => start + index);
+// Categorias na ordem das referências fotográficas enviadas pela LC.
 const categories = [
-  { id: 'all', label: 'Todas' },
-  { id: 'brincos', label: 'Brincos', title: 'Brinco', numbers: [] },
-  { id: 'daith-septo', label: 'Daith/Septo', title: 'Piercing Daith/Septo', numbers: [...range(134, 143), 145, 146] },
-  { id: 'labret', label: 'Labret decorado', title: 'Labret decorado', numbers: [
-    ...range(9, 12), 42, 44, 45, ...range(57, 81), ...range(83, 94),
-    ...range(97, 109), ...range(111, 133), 144, 147, ...range(153, 188)
-  ] },
-  { id: 'umbigo', label: 'Umbigo', title: 'Piercing de umbigo', numbers: [...range(35, 41), ...range(148, 150)] },
-  { id: 'rook', label: 'Rook', title: 'Piercing Rook', numbers: [] },
-  { id: 'conch', label: 'Conch', title: 'Piercing Conch', numbers: [...range(13, 34), 82, 95, 96, 110] },
-  { id: 'aba-nasal', label: 'Aba nasal', title: 'Piercing para aba nasal', numbers: [] },
-  { id: 'australiano', label: 'Australiano', title: 'Piercing australiano', numbers: range(1, 8) },
-  { id: 'mamilo-intimo', label: 'Mamilo/Íntimo', title: 'Piercing Mamilo/Íntimo', numbers: [] },
+  {
+    "id": "all",
+    "label": "Todas"
+  },
+  {
+    "id": "conch",
+    "label": "Conch",
+    "title": "Piercing Conch",
+    "numbers": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      82,
+      95,
+      96,
+      110
+    ],
+    "reference": {
+      "slug": "conch",
+      "number": 13
+    }
+  },
+  {
+    "id": "labret",
+    "label": "Labret decorado",
+    "title": "Labret decorado",
+    "numbers": [
+      81,
+      9,
+      10,
+      11,
+      12,
+      42,
+      44,
+      45,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      144,
+      147,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188
+    ],
+    "reference": {
+      "slug": "labret",
+      "number": 81
+    }
+  },
+  {
+    "id": "umbigo",
+    "label": "Umbigo",
+    "title": "Piercing de umbigo",
+    "numbers": [
+      148,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      149,
+      150
+    ],
+    "reference": {
+      "slug": "umbigo",
+      "number": 148
+    }
+  },
+  {
+    "id": "australiano",
+    "label": "Australianos",
+    "title": "Piercing australiano",
+    "numbers": [
+      8,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "reference": {
+      "slug": "australianos",
+      "number": 8
+    }
+  },
+  {
+    "id": "daith-septo",
+    "label": "Daith/Septo",
+    "title": "Piercing Daith/Septo",
+    "numbers": [
+      138,
+      134,
+      135,
+      136,
+      137,
+      139,
+      140,
+      141,
+      142,
+      143,
+      145,
+      146
+    ],
+    "reference": {
+      "slug": "daith-septo",
+      "number": 138
+    }
+  },
+  {
+    "id": "rook",
+    "label": "Rook",
+    "title": "Piercing Rook",
+    "numbers": [],
+    "reference": {
+      "slug": "rook",
+      "title": "Piercing Rook"
+    }
+  },
+  {
+    "id": "mamilo-intimo",
+    "label": "Mamilo / Íntimo",
+    "title": "Piercing Mamilo/Íntimo",
+    "numbers": [],
+    "reference": {
+      "slug": "mamilo-intimo",
+      "title": "Piercing Mamilo / Íntimo"
+    }
+  },
+  {
+    "id": "furo-humanizado-bebe",
+    "label": "Furo humanizado Bebê",
+    "title": "Furo humanizado em bebê",
+    "numbers": [],
+    "reference": {
+      "slug": "furo-humanizado-bebe",
+      "title": "Furo humanizado em bebê",
+      "service": true
+    }
+  },
+  {
+    "id": "aba-nasal",
+    "label": "Aba nasal",
+    "title": "Piercing para aba nasal",
+    "numbers": [],
+    "reference": {
+      "slug": "aba-nasal",
+      "title": "Piercing de aba nasal"
+    }
+  },
+  {
+    "id": "brincos",
+    "label": "Brinco",
+    "title": "Brinco",
+    "numbers": [],
+    "reference": {
+      "slug": "brinco",
+      "title": "Composição de brincos"
+    }
+  }
 ];
 const productNames = {
   1: 'Trio com pedras turquesa', 2: 'Trio com pedras lilás', 3: 'Trio com pedras rosa', 4: 'Trio com brilho claro',
@@ -47,19 +318,33 @@ const productNames = {
 const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
 const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
 const galleryNumbers = new Set(officialGallery.map(([number]) => number));
-// As categorias são organizadas pelas fotos oficiais, mantendo as composições na galeria.
-const orderedPhotoNumbers = categories.flatMap(category => category.numbers || [])
-  .filter(number => !galleryNumbers.has(number));
-const catalog = orderedPhotoNumbers.map(number => {
-  const category = categories.find(group => group.numbers?.includes(number));
-  const code = catalogCode(number);
-  const title = category.id === 'umbigo' && number >= 35 && number <= 41
-    ? `Piercing de umbigo com pedra ${['turquesa', 'azul', 'vermelha', 'rosa', 'iridescente', 'rosa-clara', 'azul-clara'][number - 35]}`
-    : productNames[number] || category.title;
-  return {
-    code, title, category: category.id, label: category.label, image: officialPhoto(number),
-    message: `Olá, Lourena! Vim pelo catálogo da LC. Gostaria de consultar a peça ${code} (${title}). Pode me informar o material, as medidas, o valor e a disponibilidade?`,
-  };
+const referencePhoto = slug => `assets/referencias/${slug}.webp`;
+// O catálogo mantém todas as peças oficiais; fotos de aplicação aparecem só no filtro pertinente.
+const catalog = categories.flatMap(category => {
+  const products = (category.numbers || []).filter(number => !galleryNumbers.has(number)).map(number => {
+    const code = catalogCode(number);
+    const title = category.id === 'umbigo' && number >= 35 && number <= 41
+      ? `Piercing de umbigo com pedra ${['turquesa', 'azul', 'vermelha', 'rosa', 'iridescente', 'rosa-clara', 'azul-clara'][number - 35]}`
+      : productNames[number] || category.title;
+    const image = category.reference?.number === number
+      ? referencePhoto(category.reference.slug)
+      : officialPhoto(number);
+    return {
+      code, title, category: category.id, label: category.label, image,
+      message: `Olá, Lourena! Vim pelo catálogo da LC. Gostaria de consultar a peça ${code} (${title}). Pode me informar o material, as medidas, o valor e a disponibilidade?`,
+    };
+  });
+  if (!products.length && category.reference) {
+    const ref = category.reference;
+    products.push({
+      referenceOnly: true, code: '', title: ref.title, category: category.id, label: category.label,
+      image: referencePhoto(ref.slug),
+      message: ref.service
+        ? 'Olá, Lourena! Vim pelo site da LC e gostaria de agendar um furo humanizado em bebê. Pode me explicar como funciona o atendimento e informar os valores?'
+        : `Olá, Lourena! Vim pelo catálogo da LC e gostaria de conhecer as opções de ${category.label}, conforme a foto de referência. Pode me informar os modelos, valores e disponibilidade?`,
+    });
+  }
+  return products;
 });
 
 const services=[
@@ -127,17 +412,19 @@ function clearCatalog() {
 function productCard(item) {
   const card = document.createElement('article');
   card.className = 'catalog-card';
+  const displayCode = item.referenceOnly ? 'Foto de referência' : item.code;
+  const photoCaption = item.referenceOnly ? item.title : `${item.title} · ${item.code}`;
   card.innerHTML = `
-    <button type="button" class="catalog-image product-photo" aria-label="Ampliar foto de ${item.title}, ${item.code}">
+    <button type="button" class="catalog-image product-photo" aria-label="Ampliar foto de ${photoCaption}">
       <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" />
       <span class="image-label">Ampliar foto</span>
     </button>
     <div class="card-content">
-      <div class="product-meta"><span class="card-tag">${item.label}</span><span class="catalog-code">${item.code}</span></div>
+      <div class="product-meta"><span class="card-tag">${item.label}</span><span class="catalog-code">${displayCode}</span></div>
       <h3>${item.title}</h3>
-      <a class="catalog-whatsapp" aria-label="Consultar ${item.title}, ${item.code}, pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar no WhatsApp</span></a>
+      <a class="catalog-whatsapp" aria-label="Consultar ${photoCaption} pelo WhatsApp">${icon('whatsapp')}<span class="cta-label">Consultar no WhatsApp</span></a>
     </div>`;
-  card.querySelector('button').addEventListener('click', () => openPhoto(item.image, `${item.title} · ${item.code}`, item.message));
+  card.querySelector('button').addEventListener('click', () => openPhoto(item.image, photoCaption, item.message));
   makeLink(card.querySelector('a'), item.message);
   return card;
 }
@@ -147,9 +434,11 @@ function showNextProducts() {
   grid.append(...cards);
   visible += cards.length;
   more.hidden = visible >= results.length;
-  count.textContent = visible < results.length
-    ? `${visible} de ${results.length} peças`
-    : `${results.length} ${results.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+  count.textContent = results.length === 1 && results[0].referenceOnly
+    ? '1 foto de referência · Sob consulta'
+    : visible < results.length
+      ? `${visible} de ${results.length} peças`
+      : `${results.length} ${results.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
   return cards[0];
 }
 
@@ -158,7 +447,7 @@ function renderCatalog() {
   const terms = query ? query.split(/\s+/) : [];
   results = catalog.filter(item => {
     const keywords = normalize(`${item.title} ${item.label.replace('/', ' ')} ${item.code.replace('-', '')} ${item.label}`);
-    return (filter === 'all' || item.category === filter) && terms.every(term => keywords.includes(term));
+    return (filter === 'all' ? !item.referenceOnly : item.category === filter) && terms.every(term => keywords.includes(term));
   });
   visible = 0;
   grid.replaceChildren();
