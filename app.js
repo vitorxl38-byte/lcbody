@@ -344,7 +344,9 @@ const productNames = {
 const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
 const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
 const galleryNumbers = new Set(officialGallery.map(([number]) => number));
-const referencePhoto = slug => `assets/referencias/${slug}.webp`;
+const upgradedReferences = new Set(['reconstrucao-lobulo', 'remocao-queloide', 'australianos-aplicacao']);
+const referencePhoto = slug => `assets/referencias/${slug}${upgradedReferences.has(slug) ? '-v2' : ''}.webp`;
+const categoryCoverPhoto = slug => slug === 'reconstrucao-lobulo' ? 'assets/referencias/reconstrucao-lobulo-capa-v2.webp' : referencePhoto(slug);
 // O catálogo mantém todas as peças oficiais; fotos de aplicação aparecem só no filtro pertinente.
 const catalog = categories.flatMap(category => {
   const products = (category.numbers || []).filter(number => !galleryNumbers.has(number)).map(number => {
@@ -453,7 +455,8 @@ function categoryCard(category) {
   card.dataset.category = category.id;
   card.innerHTML = `
     <button type="button" class="catalog-image product-photo category-open" data-category-open="${category.id}" aria-label="Abrir ${title}">
-      <img src="${referencePhoto(ref.slug)}" alt="${title}" loading="lazy" decoding="async">
+      ${category.id === 'reconstrucao-lobulo' ? '<span class="case-caption">Antes e depois</span>' : ''}
+      <img src="${categoryCoverPhoto(ref.slug)}" alt="${category.id === 'reconstrucao-lobulo' ? 'Fotos originais de antes, durante e depois da reconstrução do lóbulo' : title}" loading="lazy" decoding="async">
       <span class="image-label">${category.id === 'mamilo-intimo' ? 'Abrir categoria para ver a foto' : isService ? 'Ver atendimento' : 'Ver categoria'}</span>
     </button>
     <div class="card-content">

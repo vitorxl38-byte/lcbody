@@ -73,3 +73,11 @@
 .catalog-tools:has(.filters[hidden]) .search-box{width:min(100%,360px)}
 .catalog-tools:has(.filters[hidden]) .search-box input{width:100%}
 @media(max-width:690px){.catalog-tools:has(.filters[hidden]) .search-box{width:100%;flex:auto}.category-overview .category-card .catalog-image{aspect-ratio:1.25}}
+
+/* Capas de procedimentos: referências reais, com enquadramento dedicado. */
+.category-overview .category-card[data-category="reconstrucao-lobulo"] .catalog-image{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:13px 8px 30px;background:#f3ede1}
+.category-overview .category-card[data-category="reconstrucao-lobulo"] .catalog-image img{height:auto;width:100%;max-height:77%;object-fit:contain;border-radius:3px}
+.case-caption{font-family:var(--serif);font-size:clamp(18px,2vw,25px);line-height:1.1;color:var(--gold-dark);font-weight:500;letter-spacing:-.02em}
+.category-overview .category-card[data-category="remocao-queloide"] .catalog-image img{object-fit:cover;object-position:center 58%}
+.category-overview .category-card[data-category="australiano"] .catalog-image img{object-fit:cover;object-position:center 63%}
+@media(max-width:700px){.category-overview .category-card[data-category="reconstrucao-lobulo"] .catalog-image{gap:7px;padding:12px 7px 28px}.case-caption{font-size:21px}}
