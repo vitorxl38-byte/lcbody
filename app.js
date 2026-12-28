@@ -11,15 +11,20 @@ const icons={
 };
 const icon=name=>`<svg class="icon ${name==='whatsapp'?'whatsapp':''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]||''}</svg>`;
 const insertIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=icon(el.dataset.icon)});
+const range = (start, end) => Array.from({ length: end - start + 1 }, (_, index) => start + index);
 const categories = [
   { id: 'all', label: 'Todas' },
-  { id: 'pontos', label: 'Pontos de luz', title: 'Ponto de luz' },
-  { id: 'argolas', label: 'Argolas', title: 'Argola de piercing', numbers: [32, 33, 34, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146] },
-  { id: 'pendentes', label: 'Com pingente', title: 'Joia com pingente', numbers: [35, 36, 37, 38, 39, 40, 41, 79, 80, 90, 94, 115, 131, 133, 148, 149, 150, 177] },
-  { id: 'curvados', label: 'Curvados', title: 'Joia curvada', numbers: [42, 57, 60, 62, 73, 74, 82, 96, 118, 125, 126, 127, 128, 155, 158, 159, 165, 168, 169, 170, 171, 172, 173, 174, 179] },
-  { id: 'formas', label: 'Flores e formas', title: 'Joia em formato delicado', numbers: [58, 59, 64, 65, 68, 70, 83, 84, 85, 89, 97, 100, 101, 103, 105, 109, 112, 113, 120, 122, 129, 130, 147, 153, 154, 178, 180, 181, 183, 184, 185, 186, 187, 188] },
-  { id: 'duos', label: 'Duos e trios', title: 'Seleção de joias', numbers: [...Array.from({ length: 31 }, (_, index) => index + 1), 44, 45, 61, 69, 81, 104, 111] },
+  { id: 'brincos', label: 'Brincos', title: 'Brinco' },
+  { id: 'daith-septo', label: 'Daith/Septo', title: 'Piercing Daith/Septo', numbers: [...range(134, 143), 145, 146] },
+  { id: 'labret', label: 'Labret decorado', title: 'Labret decorado' },
+  { id: 'umbigo', label: 'Umbigo', title: 'Piercing de umbigo', numbers: [...range(35, 41), ...range(148, 150)] },
+  { id: 'rook', label: 'Rook', title: 'Piercing Rook' },
+  { id: 'conch', label: 'Conch', title: 'Piercing Conch', numbers: [...range(13, 34), 82, 95, 96, 110] },
+  { id: 'aba-nasal', label: 'Aba nasal', title: 'Piercing para aba nasal' },
+  { id: 'australiano', label: 'Australiano', title: 'Piercing australiano', numbers: range(1, 12) },
+  { id: 'mamilo-intimo', label: 'Mamilo/Íntimo', title: 'Piercing Mamilo/Íntimo' },
 ];
+const labretCategory = categories.find(category => category.id === 'labret');
 const productNames = {
   1: 'Trio com pedras turquesa', 2: 'Trio com pedras lilás', 3: 'Trio com pedras rosa', 4: 'Trio com brilho claro',
   9: 'Trio com pedras em tons frios', 10: 'Trio multicolorido', 11: 'Seleção com toque violeta',
@@ -40,12 +45,14 @@ const productNames = {
 const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
 const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
 const galleryNumbers = new Set(officialGallery.map(([number]) => number));
-const featured = [136, 59, 148, 3, 129, 21, 171, 181, 20, 103, 37, 135];
+const featured = [138, 81, 148, 8, 13, 59, 136, 129, 171, 181, 35, 103];
 const photoNumbers = Array.from({ length: 188 }, (_, index) => index + 1);
 const catalog = [...featured, ...photoNumbers.filter(n => !featured.includes(n) && !galleryNumbers.has(n))].map(number => {
-  const category = categories.find(group => group.numbers?.includes(number)) || categories[1];
+  const category = categories.find(group => group.numbers?.includes(number)) || labretCategory;
   const code = catalogCode(number);
-  const title = productNames[number] || category.title;
+  const title = category.id === 'umbigo' && number >= 35 && number <= 41
+    ? `Piercing de umbigo com pedra ${['turquesa', 'azul', 'vermelha', 'rosa', 'iridescente', 'rosa-clara', 'azul-clara'][number - 35]}`
+    : productNames[number] || category.title;
   return {
     code, title, category: category.id, label: category.label, image: officialPhoto(number),
     message: `Olá, Lourena! Vim pelo catálogo da LC. Gostaria de consultar a peça ${code} (${title}). Pode me informar o material, as medidas, o valor e a disponibilidade?`,
@@ -147,7 +154,7 @@ function renderCatalog() {
   const query = normalize(search.value.trim()).replace(/\s*-\s*/g, '');
   const terms = query ? query.split(/\s+/) : [];
   results = catalog.filter(item => {
-    const keywords = normalize(`${item.title} ${item.label} ${item.code.replace('-', '')}`);
+    const keywords = normalize(`${item.title} ${item.label.replace('/', ' ')} ${item.code.replace('-', '')} ${item.label}`);
     return (filter === 'all' || item.category === filter) && terms.every(term => keywords.includes(term));
   });
   visible = 0;
@@ -156,6 +163,23 @@ function renderCatalog() {
   if (!results.length) {
     const empty = document.createElement('div');
     empty.className = 'empty-state';
+    const selected = categories.find(category => category.id === filter);
+    const hasCategoryPhotos = catalog.some(item => item.category === filter);
+    if (filter !== 'all' && !query && !hasCategoryPhotos) {
+      const heading = document.createElement('h3');
+      heading.textContent = selected.label;
+      const description = document.createElement('p');
+      description.textContent = 'Consulte os modelos e a disponibilidade diretamente com a Lourena.';
+      const contact = document.createElement('a');
+      contact.className = 'button wa-button category-consult';
+      contact.innerHTML = icon('whatsapp') + ' Consultar no WhatsApp';
+      makeLink(contact, `Olá, Lourena! Vim pelo catálogo da LC e gostaria de conhecer as opções da categoria ${selected.label}. Pode me informar os modelos disponíveis e os valores?`);
+      empty.append(heading, description, contact);
+      grid.append(empty);
+      more.hidden = true;
+      count.textContent = 'Disponibilidade sob consulta';
+      return;
+    }
     empty.innerHTML = '<p>Nenhuma peça encontrada. Tente outro termo ou limpe os filtros.</p>';
     grid.append(empty);
   }

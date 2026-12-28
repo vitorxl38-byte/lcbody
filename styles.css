@@ -48,3 +48,7 @@
   .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-caption .catalog-whatsapp { width: 100%; }
 }
+
+/* Catalogo por tipo de piercing: filtros integralmente visíveis. */
+.catalog-tools{align-items:flex-start}.filters{flex:1;flex-wrap:wrap;gap:8px;overflow:visible;min-width:0}.search-box{flex:none}.filter{padding:9px 15px;min-height:42px}.empty-state h3{color:var(--ink);font-family:var(--serif);font-size:26px;font-weight:500}.empty-state .category-consult{max-width:290px;width:100%;justify-content:center}.empty-state p{max-width:480px;line-height:1.55}.category-consult .icon{flex:none}.collection-tile-image img{object-fit:cover}
+@media(max-width:700px){.filters{flex:0 1 auto;width:100%;gap:6px}.filter{min-height:40px;padding:8px 12px;font-size:12px}.catalog-tools .search-box{width:100%}.empty-state{padding:30px 16px}.collection-tile .tile-content strong{font-size:clamp(18px,5.3vw,25px)}}
