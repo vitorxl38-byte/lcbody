@@ -14,17 +14,19 @@ const insertIcons=()=>document.querySelectorAll('[data-icon]').forEach(el=>{el.i
 const range = (start, end) => Array.from({ length: end - start + 1 }, (_, index) => start + index);
 const categories = [
   { id: 'all', label: 'Todas' },
-  { id: 'brincos', label: 'Brincos', title: 'Brinco' },
+  { id: 'brincos', label: 'Brincos', title: 'Brinco', numbers: [] },
   { id: 'daith-septo', label: 'Daith/Septo', title: 'Piercing Daith/Septo', numbers: [...range(134, 143), 145, 146] },
-  { id: 'labret', label: 'Labret decorado', title: 'Labret decorado' },
+  { id: 'labret', label: 'Labret decorado', title: 'Labret decorado', numbers: [
+    ...range(9, 12), 42, 44, 45, ...range(57, 81), ...range(83, 94),
+    ...range(97, 109), ...range(111, 133), 144, 147, ...range(153, 188)
+  ] },
   { id: 'umbigo', label: 'Umbigo', title: 'Piercing de umbigo', numbers: [...range(35, 41), ...range(148, 150)] },
-  { id: 'rook', label: 'Rook', title: 'Piercing Rook' },
+  { id: 'rook', label: 'Rook', title: 'Piercing Rook', numbers: [] },
   { id: 'conch', label: 'Conch', title: 'Piercing Conch', numbers: [...range(13, 34), 82, 95, 96, 110] },
-  { id: 'aba-nasal', label: 'Aba nasal', title: 'Piercing para aba nasal' },
-  { id: 'australiano', label: 'Australiano', title: 'Piercing australiano', numbers: range(1, 12) },
-  { id: 'mamilo-intimo', label: 'Mamilo/Íntimo', title: 'Piercing Mamilo/Íntimo' },
+  { id: 'aba-nasal', label: 'Aba nasal', title: 'Piercing para aba nasal', numbers: [] },
+  { id: 'australiano', label: 'Australiano', title: 'Piercing australiano', numbers: range(1, 8) },
+  { id: 'mamilo-intimo', label: 'Mamilo/Íntimo', title: 'Piercing Mamilo/Íntimo', numbers: [] },
 ];
-const labretCategory = categories.find(category => category.id === 'labret');
 const productNames = {
   1: 'Trio com pedras turquesa', 2: 'Trio com pedras lilás', 3: 'Trio com pedras rosa', 4: 'Trio com brilho claro',
   9: 'Trio com pedras em tons frios', 10: 'Trio multicolorido', 11: 'Seleção com toque violeta',
@@ -45,10 +47,11 @@ const productNames = {
 const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
 const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
 const galleryNumbers = new Set(officialGallery.map(([number]) => number));
-const featured = [138, 81, 148, 8, 13, 59, 136, 129, 171, 181, 35, 103];
-const photoNumbers = Array.from({ length: 188 }, (_, index) => index + 1);
-const catalog = [...featured, ...photoNumbers.filter(n => !featured.includes(n) && !galleryNumbers.has(n))].map(number => {
-  const category = categories.find(group => group.numbers?.includes(number)) || labretCategory;
+// As categorias são organizadas pelas fotos oficiais, mantendo as composições na galeria.
+const orderedPhotoNumbers = categories.flatMap(category => category.numbers || [])
+  .filter(number => !galleryNumbers.has(number));
+const catalog = orderedPhotoNumbers.map(number => {
+  const category = categories.find(group => group.numbers?.includes(number));
   const code = catalogCode(number);
   const title = category.id === 'umbigo' && number >= 35 && number <= 41
     ? `Piercing de umbigo com pedra ${['turquesa', 'azul', 'vermelha', 'rosa', 'iridescente', 'rosa-clara', 'azul-clara'][number - 35]}`
