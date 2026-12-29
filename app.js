@@ -345,8 +345,8 @@ const catalogCode = number => `LC-${String(number).padStart(3, '0')}`;
 const officialPhoto = number => `assets/oficial/${String(number).padStart(3, '0')}.webp`;
 const galleryNumbers = new Set(officialGallery.map(([number]) => number));
 const upgradedReferences = new Set(['reconstrucao-lobulo', 'remocao-queloide', 'australianos-aplicacao']);
-const referencePhoto = slug => `assets/referencias/${slug}${upgradedReferences.has(slug) ? '-v2' : ''}.webp`;
-const categoryCoverPhoto = slug => slug === 'reconstrucao-lobulo' ? 'assets/referencias/reconstrucao-lobulo-capa-v2.webp' : referencePhoto(slug);
+const referencePhoto = slug => `assets/referencias/${slug}${upgradedReferences.has(slug) ? '-hd.jpg' : '.webp'}`;
+const categoryCoverPhoto = slug => referencePhoto(slug);
 // O catálogo mantém todas as peças oficiais; fotos de aplicação aparecem só no filtro pertinente.
 const catalog = categories.flatMap(category => {
   const products = (category.numbers || []).filter(number => !galleryNumbers.has(number)).map(number => {
